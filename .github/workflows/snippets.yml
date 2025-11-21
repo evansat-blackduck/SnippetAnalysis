@@ -22,13 +22,13 @@ jobs:
         uses: actions/checkout@v3  
         with:
           ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ secrets.WORKFLOW_GIT_ACCESS_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       
       - name: Get list of changed files 
         run: |
           URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${{ github.event.pull_request.number }}/files"
           echo "Requesting URL: $URL"
-          RESPONSE=$(curl -s -X GET -G -H "Authorization: token ${{ secrets.WORKFLOW_GIT_ACCESS_TOKEN }}" $URL)
+          RESPONSE=$(curl -s -X GET -G -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" $URL)
           echo "API Response: $RESPONSE"
           FILES=$(echo "$RESPONSE" | jq -r '.[] | .filename' | tr '\n' ' ')
           echo "FILES=${FILES}" >> $GITHUB_ENV
@@ -108,7 +108,7 @@ jobs:
         id: comment
         uses: actions/github-script@v6
         with:
-          github-token: ${{secrets.WORKFLOW_GIT_ACCESS_TOKEN}}
+          github-token: ${{secrets.GITHUB_TOKEN }}
           script: |
             const fs = require('fs');
             const folderPath = '.snippet-licenses';
